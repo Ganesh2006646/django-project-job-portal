@@ -1,0 +1,75 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}My Profile | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">My Profile</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="bg-light rounded p-4 p-md-5 shadow-sm">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4 mb-4">
+                        {% if profile_type == 'candidate' and profile.profile_pic %}
+                        <img src="{{ profile.profile_pic.url }}" alt="Profile" class="rounded-circle" style="width: 110px; height: 110px; object-fit: cover;">
+                        {% elif profile_type == 'company' and profile.logo_pic %}
+                        <img src="{{ profile.logo_pic.url }}" alt="Company logo" class="rounded-circle" style="width: 110px; height: 110px; object-fit: cover;">
+                        {% else %}
+                        <img src="{{ auth_logo_url }}" alt="Profile" class="rounded-circle" style="width: 110px; height: 110px; object-fit: cover;">
+                        {% endif %}
+
+                        <div>
+                            {% if profile_type == 'company' %}
+                            <h2 class="mb-1">{{ profile.company_name }}</h2>
+                            <p class="text-muted mb-0">{{ profile.firstname }} {{ profile.lastname }}</p>
+                            {% else %}
+                            <h2 class="mb-1">{{ profile.firstname }} {{ profile.lastname }}</h2>
+                            <p class="text-muted mb-0">Candidate</p>
+                            {% endif %}
+                            <p class="text-muted mb-0">{{ user.email }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6"><strong>Contact:</strong> {{ profile.contact }}</div>
+                        <div class="col-md-6"><strong>State:</strong> {{ profile.state }}</div>
+                        <div class="col-md-6"><strong>City:</strong> {{ profile.city }}</div>
+                        <div class="col-md-6"><strong>Address:</strong> {{ profile.address }}</div>
+                        {% if profile_type == 'candidate' %}
+                        <div class="col-md-6"><strong>Date of birth:</strong> {{ profile.dob }}</div>
+                        <div class="col-md-6"><strong>Gender:</strong> {{ profile.gender }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if profile_type == 'company' %}
+                        <a href="{% url 'company_dashboard' %}" class="btn btn-success px-4">Dashboard</a>
+                        <a href="{% url 'company_job_list' %}" class="btn btn-info px-4 text-white">My Jobs</a>
+                        <a href="{% url 'company_profile_edit' %}" class="btn btn-primary px-4">Edit Profile</a>
+                        {% else %}
+                        <a href="{% url 'candidate_jobs' %}" class="btn btn-success px-4">Browse Jobs</a>
+                        <a href="{% url 'profile_edit' %}" class="btn btn-primary px-4">Edit Profile</a>
+                        {% endif %}
+                        <a href="{% url 'signout' %}" class="btn btn-outline-secondary px-4">Sign Out</a>
+                        <form method="post" action="{% url 'profile_delete' %}" onsubmit="return confirm('Delete this profile?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-danger px-4">Delete Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

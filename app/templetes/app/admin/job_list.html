@@ -1,0 +1,63 @@
+{% extends 'app/admin/base3.html' %}
+{% load static %}
+
+{% block title %}Job Posts Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Job Posts Management</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Job Listings</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company Name</th>
+                            <th>Location</th>
+                            <th>Salary Package</th>
+                            <th>Experience Required</th>
+                            <th>Posted On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for job in jobs %}
+                        <tr>
+                            <td><strong>{{ job.jobname }}</strong></td>
+                            <td>
+                                {% if job.company %}
+                                {{ job.company.company_name }}
+                                {% else %}
+                                {{ job.companyname }}
+                                {% endif %}
+                            </td>
+                            <td>{{ job.location }}</td>
+                            <td>{{ job.salarypackage }}</td>
+                            <td>{{ job.experience }} years</td>
+                            <td>{{ job.is_created|date:"d M Y, H:i" }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'admin_delete_job' job.id %}" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this job post? This will also remove any candidate applications for it. Proceed?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No job postings found in the system.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

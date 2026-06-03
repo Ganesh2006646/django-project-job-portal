@@ -1,0 +1,26 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}Signed Out | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Signed Out</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="bg-light rounded p-4 p-md-5 shadow-sm text-center">
+                    <h2 class="mb-3">You have signed out successfully.</h2>
+                    <p class="text-muted mb-4">Sign in again whenever you want to continue.</p>
+                    <a href="{% url 'signin' %}" class="btn btn-primary py-3 px-5">Sign In</a>
+                    <a href="{% url 'index' %}" class="btn btn-outline-primary py-3 px-5 ms-2">Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

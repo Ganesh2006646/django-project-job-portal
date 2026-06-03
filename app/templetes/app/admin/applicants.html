@@ -1,0 +1,73 @@
+{% extends 'app/admin/base3.html' %}
+{% load static %}
+
+{% block title %}Job Applications Management{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Job Applications Management</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Job Applications</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Candidate Name</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Experience</th>
+                            <th>Skills</th>
+                            <th>Resume</th>
+                            <th>Applied On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr>
+                            <td>
+                                <strong>{{ application.job.jobname }}</strong>
+                                <br>
+                                <small class="text-muted">{{ application.company.company_name }}</small>
+                            </td>
+                            <td>{{ application.fullname }}</td>
+                            <td>{{ application.email }}</td>
+                            <td>{{ application.contact }}</td>
+                            <td>{{ application.experience }} years</td>
+                            <td>{{ application.skills }}</td>
+                            <td>
+                                {% if application.resume %}
+                                <a href="{{ application.resume.url }}" target="_blank" rel="noopener" class="btn btn-xs btn-outline-info">
+                                    <i class="fas fa-file-pdf"></i> View
+                                </a>
+                                {% else %}
+                                <span class="text-muted">-</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ application.is_created|date:"d M Y, H:i" }}</td>
+                            <td>
+                                <form method="POST" action="{% url 'admin_delete_application' application.id %}" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this job application?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">No job applications found in the system.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

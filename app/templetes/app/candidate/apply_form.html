@@ -1,0 +1,100 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}Apply | {{ job.jobname }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Apply for Job</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="bg-light rounded p-4 p-md-5 shadow-sm">
+            <h2 class="mb-2">{{ job.jobname }}</h2>
+            <p class="text-primary mb-4">{{ job.companyname }}</p>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="post" action="{% url 'candidate_job_apply' job.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="fullname" class="form-label">Full Name</label>
+                        <input type="text" name="fullname" id="fullname" class="form-control" value="{{ form_data.fullname|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" name="email" id="email" class="form-control" value="{{ form_data.email|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="contact" class="form-label">Contact</label>
+                        <input type="text" name="contact" id="contact" class="form-control" value="{{ form_data.contact|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="state" class="form-label">State</label>
+                        <input type="text" name="state" id="state" class="form-control" value="{{ form_data.state|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="city" class="form-label">City</label>
+                        <input type="text" name="city" id="city" class="form-control" value="{{ form_data.city|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="address" class="form-label">Address</label>
+                        <input type="text" name="address" id="address" class="form-control" value="{{ form_data.address|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="qualification" class="form-label">Qualification</label>
+                        <input type="text" name="qualification" id="qualification" class="form-control" value="{{ form_data.qualification|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="education" class="form-label">Education</label>
+                        <input type="text" name="education" id="education" class="form-control" value="{{ form_data.education|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="website" class="form-label">Portfolio / Website</label>
+                        <input type="text" name="website" id="website" class="form-control" value="{{ form_data.website|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="gender" class="form-label">Gender</label>
+                        <input type="text" name="gender" id="gender" class="form-control" value="{{ form_data.gender|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="min_salary" class="form-label">Minimum Expected Salary</label>
+                        <input type="text" name="min_salary" id="min_salary" class="form-control" value="{{ form_data.min_salary|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="max_salary" class="form-label">Maximum Expected Salary</label>
+                        <input type="text" name="max_salary" id="max_salary" class="form-control" value="{{ form_data.max_salary|default:'' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="experience" class="form-label">Experience (years)</label>
+                        <input type="number" name="experience" id="experience" class="form-control" value="{{ form_data.experience|default:'0' }}" required min="0">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="skills" class="form-label">Skills</label>
+                        <input type="text" name="skills" id="skills" class="form-control" value="{{ form_data.skills|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="resume" class="form-label">Resume</label>
+                        <input type="file" name="resume" id="resume" class="form-control">
+                    </div>
+                    <div class="col-md-12">
+                        <label for="cover_letter" class="form-label">Cover Letter</label>
+                        <textarea name="cover_letter" id="cover_letter" class="form-control" rows="4">{{ form_data.cover_letter|default:'' }}</textarea>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary py-3 px-5">Submit Application</button>
+                    <a href="{% url 'candidate_job_detail' job.id %}" class="btn btn-outline-primary py-3 px-5">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

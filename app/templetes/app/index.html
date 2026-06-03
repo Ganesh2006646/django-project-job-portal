@@ -1,0 +1,56 @@
+{% extends 'app/base1.html' %}
+
+{% load static %}
+
+{% block title %}Home | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="position-relative">
+        <img class="img-fluid w-100" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="JobEntry Header" style="max-height: 550px; object-fit: cover;">
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(43, 57, 64, .5);">
+            <div class="container">
+                <div class="row justify-content-start">
+                    <div class="col-10 col-lg-8">
+                        <h1 class="display-3 text-white animated slideInDown mb-4">Find The Perfect Job That You Deserved</h1>
+                        <p class="fs-5 fw-medium text-white mb-4 pb-2">Vero elitr justo clita lorem. Ipsum dolor at sed stet sit diam no.</p>
+                        <a href="{% url 'candidate_jobs' %}" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft {% if auth_profile_type == 'company' %}disabled{% endif %}" {% if auth_profile_type == 'company' %}aria-disabled="true" tabindex="-1"{% endif %}>Search A Job</a>
+                        <a href="{% url 'company_job_list' %}" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight {% if auth_profile_type == 'candidate' %}disabled{% endif %}" {% if auth_profile_type == 'candidate' %}aria-disabled="true" tabindex="-1"{% endif %}>Find A Talent</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                <img class="img-fluid rounded" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="About">
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h1 class="mb-4">We Help To Get The Best Job And Find A Talent</h1>
+                <p class="mb-4">Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit.</p>
+                <a class="btn btn-primary py-3 px-5 mt-3" href="">Read More</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <h1 class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">Latest Jobs</h1>
+        {% for job in jobs %}
+        <div class="job-item p-4 mb-4">
+            <h5 class="mb-3">{{ job.jobname }}</h5>
+            <p class="mb-2">{{ job.companyname }}</p>
+            <p class="mb-0">{{ job.location }} | {{ job.experience }} years | {{ job.salarypackage }}</p>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No jobs posted yet.</p>
+        {% endfor %}
+        <a class="btn btn-primary py-3 px-5" href="{% url 'candidate_jobs' %}">Browse More Jobs</a>
+    </div>
+</div>
+{% endblock %}

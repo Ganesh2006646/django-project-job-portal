@@ -1,0 +1,31 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}About | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">About Us</h1>
+    </div>
+</div>
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <img class="img-fluid rounded" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="About">
+            </div>
+            <div class="col-lg-6">
+                <h1 class="mb-4">K Ganesh Giridhar</h1>
+                <p class="mb-3"><strong>Role:</strong> Student Developer</p>
+                <p class="mb-3"><strong>College:</strong> Amrita Vishwa Vidyapeetham, Coimbatore, Tamil Nadu</p>
+                <p class="mb-4">This job portal is maintained by Ganesh. Use the contact links in the footer to reach the admin profile, portfolio, GitHub, and LinkedIn.</p>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a class="btn btn-primary" href="https://github.com/Ganesh2006646" target="_blank" rel="noopener">GitHub</a>
+                    <a class="btn btn-outline-primary" href="https://brandofganesh.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
+                    <a class="btn btn-primary" href="https://www.linkedin.com/in/kankatala-ganesh-giridhar-071876322" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

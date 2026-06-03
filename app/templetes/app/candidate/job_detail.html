@@ -1,0 +1,42 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}{{ job.jobname }} | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">{{ job.jobname }}</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="bg-light rounded p-4 p-md-5 shadow-sm">
+            <h2 class="mb-2">{{ job.jobname }}</h2>
+            <h5 class="text-primary mb-4">{{ job.companyname }}</h5>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Salary:</strong> {{ job.salarypackage }}</p>
+            <p><strong>Experience:</strong> {{ job.experience }} years</p>
+            <p><strong>Qualification:</strong> {{ job.qualification }}</p>
+            <p><strong>Responsibilities:</strong> {{ job.responsibilities }}</p>
+            <p><strong>Description:</strong> {{ job.jobdescription }}</p>
+            <hr>
+            <p><strong>Address:</strong> {{ job.companyaddress }}</p>
+            <p><strong>Email:</strong> {{ job.companyemail }}</p>
+            <p><strong>Contact:</strong> {{ job.companycontact }}</p>
+            <p><strong>Website:</strong> {{ job.companywebsite }}</p>
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% if has_applied %}
+            <button class="btn btn-secondary" disabled>Applied</button>
+            {% else %}
+            <a href="{% url 'candidate_job_apply' job.id %}" class="btn btn-primary">Apply Now</a>
+            {% endif %}
+            <a href="{% url 'candidate_jobs' %}" class="btn btn-outline-primary">Back To Jobs</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

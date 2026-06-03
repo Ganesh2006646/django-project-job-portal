@@ -1,0 +1,69 @@
+{% extends 'app/company/base2.html' %}
+
+{% block title %}{% if job %}Edit Job{% else %}Post Job{% endif %} | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">{% if job %}Edit Job{% else %}Post Job{% endif %}</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form method="post" action="{% if job %}{% url 'company_job_edit' job.id %}{% else %}{% url 'company_job_create' %}{% endif %}">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="jobname">Job Title</label>
+                        <input type="text" name="jobname" id="jobname" class="form-control" value="{{ form_data.jobname|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companyname">Company Name</label>
+                        <input type="text" name="companyname" id="companyname" class="form-control" value="{{ form_data.companyname|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companyaddress">Company Address</label>
+                        <input type="text" name="companyaddress" id="companyaddress" class="form-control" value="{{ form_data.companyaddress|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="location">Job Location</label>
+                        <input type="text" name="location" id="location" class="form-control" value="{{ form_data.location|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="qualification">Qualification</label>
+                        <input type="text" name="qualification" id="qualification" class="form-control" value="{{ form_data.qualification|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="responsibilities">Responsibilities</label>
+                        <input type="text" name="responsibilities" id="responsibilities" class="form-control" value="{{ form_data.responsibilities|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companywebsite">Company Website</label>
+                        <input type="text" name="companywebsite" id="companywebsite" class="form-control" value="{{ form_data.companywebsite|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companyemail">Company Email</label>
+                        <input type="email" name="companyemail" id="companyemail" class="form-control" value="{{ form_data.companyemail|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companycontact">Company Contact</label>
+                        <input type="text" name="companycontact" id="companycontact" class="form-control" value="{{ form_data.companycontact|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="salarypackage">Salary Package</label>
+                        <input type="text" name="salarypackage" id="salarypackage" class="form-control" value="{{ form_data.salarypackage|default:'' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="experience">Experience (years)</label>
+                        <input type="number" name="experience" id="experience" class="form-control" value="{{ form_data.experience|default:'0' }}" required min="0">
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="jobdescription">Job Description</label>
+                        <textarea name="jobdescription" id="jobdescription" class="form-control" rows="4" required>{{ form_data.jobdescription|default:'' }}</textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Job</button>
+                <a href="{% url 'company_job_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

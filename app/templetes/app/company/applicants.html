@@ -1,0 +1,64 @@
+{% extends 'app/company/base2.html' %}
+
+{% block title %}Applied Students | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4 text-gray-800">Applied Students</h1>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Location</th>
+                            <th>Qualification</th>
+                            <th>Education</th>
+                            <th>Experience</th>
+                            <th>Expected Salary</th>
+                            <th>Gender</th>
+                            <th>Website</th>
+                            <th>Skills</th>
+                            <th>Resume</th>
+                            <th>Applied On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for application in applications %}
+                        <tr>
+                            <td>{{ application.job.jobname }}</td>
+                            <td>{{ application.fullname }}</td>
+                            <td>{{ application.email }}</td>
+                            <td>{{ application.contact }}</td>
+                            <td>{{ application.city }}, {{ application.state }}</td>
+                            <td>{{ application.qualification }}</td>
+                            <td>{{ application.education|default:"-" }}</td>
+                            <td>{{ application.experience }} years</td>
+                            <td>{{ application.min_salary|default:"-" }} - {{ application.max_salary|default:"-" }}</td>
+                            <td>{{ application.gender|default:"-" }}</td>
+                            <td>{{ application.website|default:"-" }}</td>
+                            <td>{{ application.skills }}</td>
+                            <td>
+                                {% if application.resume %}
+                                <a href="{{ application.resume.url }}" target="_blank" rel="noopener">View</a>
+                                {% else %}
+                                -
+                                {% endif %}
+                            </td>
+                            <td>{{ application.is_created|date:"d M Y" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="14" class="text-center text-muted">No applications yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}OTP Verification | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">OTP Verification</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <div class="bg-light rounded p-4 p-md-5 shadow-sm">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <form method="post" action="{% url 'verify_otp' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="email" name="email" class="form-control" placeholder="Email" value="{{ email }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="number" name="otp" class="form-control" placeholder="Enter OTP" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary py-3 px-5">Verify OTP</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}Admin Portal{% endblock %} | JobEntry</title>
+    <link href="{% static 'admin/vendor/fontawesome-free/css/all.min.css' %}" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <link href="{% static 'admin/css/sb-admin-2.min.css' %}" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-dark sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'admin_dashboard' %}">
+                <div class="sidebar-brand-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">Admin Portal</div>
+            </a>
+
+            <hr class="sidebar-divider my-0">
+
+            <li class="nav-item {% if admin_active == 'dashboard' %}active{% endif %}">
+                <a class="nav-link" href="{% url 'admin_dashboard' %}">
+                    <i class="fas fa-fw fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Accounts Management</div>
+
+            <li class="nav-item {% if admin_active == 'candidates' %}active{% endif %}">
+                <a class="nav-link" href="{% url 'admin_candidates' %}">
+                    <i class="fas fa-fw fa-user-graduate"></i>
+                    <span>Candidates</span>
+                </a>
+            </li>
+            <li class="nav-item {% if admin_active == 'companies' %}active{% endif %}">
+                <a class="nav-link" href="{% url 'admin_companies' %}">
+                    <i class="fas fa-fw fa-building"></i>
+                    <span>Companies</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">Postings Management</div>
+
+            <li class="nav-item {% if admin_active == 'jobs' %}active{% endif %}">
+                <a class="nav-link" href="{% url 'admin_jobs' %}">
+                    <i class="fas fa-fw fa-briefcase"></i>
+                    <span>Job Posts</span>
+                </a>
+            </li>
+            <li class="nav-item {% if admin_active == 'applications' %}active{% endif %}">
+                <a class="nav-link" href="{% url 'admin_applications' %}">
+                    <i class="fas fa-fw fa-file-invoice"></i>
+                    <span>Job Applications</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider">
+
+            <div class="sidebar-heading">System</div>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'index' %}" target="_blank">
+                    <i class="fas fa-fw fa-home"></i>
+                    <span>Main Site</span>
+                </a>
+            </li>
+
+            <hr class="sidebar-divider d-none d-md-block">
+
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+
+                    <h5 class="m-0 text-gray-800 d-none d-md-inline-block">JobEntry System Administration</h5>
+
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">Administrator</span>
+                                <img class="img-profile rounded-circle" src="{% static 'company/img/undraw_profile.svg' %}" alt="Admin">
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="{% url 'admin_logout' %}">
+                                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                    Sign Out
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                {% if messages %}
+                <div class="container-fluid">
+                    {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow-sm">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+
+            <footer class="sticky-footer bg-white shadow-inner">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; JobEntry Admin 2026</span>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <script src="{% static 'admin/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'admin/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'admin/vendor/jquery-easing/jquery.easing.min.js' %}"></script>
+    <script src="{% static 'admin/js/sb-admin-2.min.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

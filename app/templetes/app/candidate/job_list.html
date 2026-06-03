@@ -1,0 +1,36 @@
+{% extends 'app/base1.html' %}
+
+{% block title %}Jobs | JobEntry{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5 bg-dark page-header mb-5">
+    <div class="container my-5 pt-5 pb-4">
+        <h1 class="display-3 text-white mb-3 animated slideInDown">Jobs</h1>
+    </div>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="container">
+        <h1 class="text-center mb-5">Available Jobs</h1>
+        {% for job in jobs %}
+        <div class="job-item p-4 mb-4">
+            <div class="row g-4">
+                <div class="col-sm-12 col-md-8">
+                    <h5 class="mb-2">{{ job.jobname }}</h5>
+                    <p class="mb-2">{{ job.companyname }}</p>
+                    <span class="text-truncate me-3"><i class="fa fa-map-marker-alt text-primary me-2"></i>{{ job.location }}</span>
+                    <span class="text-truncate me-3"><i class="far fa-money-bill-alt text-primary me-2"></i>{{ job.salarypackage }}</span>
+                    <span class="text-truncate"><i class="far fa-clock text-primary me-2"></i>{{ job.experience }} years</span>
+                </div>
+                <div class="col-sm-12 col-md-4 text-md-end">
+                    <a class="btn btn-primary" href="{% url 'candidate_job_detail' job.id %}">View Details</a>
+                    <a class="btn btn-outline-primary" href="{% url 'candidate_job_apply' job.id %}">Apply</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No jobs posted yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
