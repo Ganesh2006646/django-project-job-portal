@@ -1,9 +1,13 @@
+<div align="center">
+
 # 🚀 Django Project - Job Portal
 
 ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white)
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white)
+
+</div>
 
 Welcome to the **Django Job Portal**, a full-featured web application that connects candidates with companies. Built using the **MVT (Model-View-Template)** architecture, this platform provides secure authentication, dedicated dashboards for companies and candidates, and a powerful admin portal to oversee everything.
 
@@ -88,9 +92,9 @@ Use the following credentials to explore the different portals:
 
 | Role | Portal URL | Email | Password |
 | :--- | :--- | :--- | :--- |
-| **🛡️ Admin** | `/admin-portal/` | `admin@gmail.com` | `c1` |
-| **🏢 Company** | `/company-login/` | `company@demo.com` | `c1` |
-| **👨‍💻 Candidate** | `/login/` | *Register a new account* | *N/A* |
+| **🛡️ Admin** | `/admin-portal/login/` | `admin@gmail.com` | `admin123` |
+| **🏢 Company** | `/signin/` | `company@gmail.com` | `company123` |
+| **👨‍💻 Candidate** | `/signin/` | `c1@gmail.com` | `c1231` |
 
 ---
 
@@ -105,3 +109,16 @@ Building this project was a fantastic journey into full-stack development with D
 - **AJAX**: Implementing asynchronous interactions for a smoother user experience.
 - **Authentication**: Building secure, role-based access control and OTP workflows.
 - **ORM Queries**: Leveraging Python objects for database CRUD operations instead of raw SQL.
+
+---
+
+## 🔮 Future Improvements
+
+- Add advanced filtering for job searches (e.g., by location, salary, experience).
+- Implement an in-app messaging system between candidates and companies.
+- Enhance the UI with more interactive features and animations.
+- Add email notifications for application status updates.
+
+---
+
+**Developed with ❤️ by Ganesh**
